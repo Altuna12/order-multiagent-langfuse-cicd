@@ -6,7 +6,7 @@ from llm import generate, route_question
 from customer_mcp import get_customer_details
 from langfuse import observe
 
-
+ 
 class AnalysisState(TypedDict, total=False):  
     question: str
     days: int
