@@ -40,7 +40,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: yklee2002/order-multiagent:ce6b7e6ef297f8ba65bd7400106eb480eba5baf7
+        image: yklee2002/order-multiagent:3b9bd21de9a4f7a0bd2f3368302c73b1c423e07f
         imagePullPolicy: Always
 
         ports:
