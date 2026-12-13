@@ -6,7 +6,7 @@ from llm import generate, route_question
 from customer_mcp import get_customer_details
 from langfuse import observe
 
-
+ 
 class AnalysisState(TypedDict, total=False):  
     question: str
     days: int
@@ -25,11 +25,11 @@ def manager(state: AnalysisState):
     return {'selected': route['agents'], 'days': route['days'],
            'results': {}, 'charts': [], 'customer_name': route.get('customer_name', ''), 'trace': ['manager → ' + ', '.join(route['agents'])]}
 
-
+@observe(name="after_manager", capture_input=False)
 def after_manager(state):
     return 'product_agent' if 'product' in state['selected'] else 'customer_agent'
 
-
+@observe(name="product_agent", capture_input=False)
 def product_agent(state: AnalysisState):
     result = fetch_series('product', state['days'])
     return {'results': {**state['results'], 'product': result},
@@ -37,10 +37,12 @@ def product_agent(state: AnalysisState):
             'trace': state['trace'] + ['product_agent']}
 
 
+@observe(name="after_product", capture_input=False)
 def after_product(state):
     return 'customer_agent' if 'customer' in state['selected'] else 'summarize'
 
 
+@observe(name="customer_agent", capture_input=False)
 def customer_agent(state: AnalysisState):
     result = fetch_series('customer', state['days'])
     # Customer IDs are taken only from the top-5 aggregated Parquet rows.
@@ -67,6 +69,7 @@ def customer_agent(state: AnalysisState):
             'trace': trace}
 
 
+@observe(name="summarize", capture_input=False)
 def summarize(state: AnalysisState):
     # Entire aggregate dataset is capped to top 5/day, but totals contain all orders.
     facts = {k: {'latest_data_date': v['latest_data_date'], 'days': v['days'],
