@@ -1,4 +1,8 @@
+# ingress 사용을 위한 포트포워드:  sudo kubectl --kubeconfig=/etc/kubernetes/admin.conf   -n traefik port-forward   --address 0.0.0.0   svc/traefik 8080:80
+gpu 서버내에서 실행해야 함
+
 # ingress 사용시 index.html에서 (./api/analyze) 형태가 되어야 함. 상대경로. 
+# ingress 요청시 주소창에 http://220.149.119.234:8080/stud12/order/ 이렇게 입력
 
 # LangGraph 멀티 에이전트 주문 분석
 
