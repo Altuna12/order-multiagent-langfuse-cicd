@@ -1,3 +1,5 @@
+# ingress 사용시 index.html에서 (./api/analyze) 형태가 되어야 함. 상대경로. 
+
 # LangGraph 멀티 에이전트 주문 분석
 
 기존 주문 Parquet를 분석하는 **독립 배포용 대체 서비스**입니다. 기존 `order-analysis-langgraph`는 삭제하거나 변경하지 않습니다.

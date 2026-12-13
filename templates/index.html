@@ -19,7 +19,7 @@ document.querySelectorAll('[data-q]').forEach(el=>el.addEventListener('click',()
 form.addEventListener('submit',async e=>{
  e.preventDefault();btn.disabled=true;btn.textContent='분석 중…';document.getElementById('error').textContent='';
  try{
-  const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.getElementById('question').value})});
+  const res=await fetch('./api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.getElementById('question').value})});
   if(!res.ok){const error=await res.json();throw new Error(error.detail||`HTTP ${res.status}`)}
   const data=await res.json();
   document.getElementById('answer').textContent=data.answer;
