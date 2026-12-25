@@ -49,10 +49,25 @@ jobs:
         uses: docker/setup-buildx-action@v4
 
       - name: Login to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+        shell: bash
+        env:
+          RAW_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          # Remove spaces, line breaks and extra words around the token.
+          TOKEN="$(printf '%s' "$RAW_TOKEN" | grep -aoE 'dckr_[a-z]+_[A-Za-z0-9_-]+' | head -n 1 || true)"
+          if [ -z "$RAW_TOKEN" ]; then
+            echo "::error::DOCKERHUB_TOKEN is empty or has another name."
+            exit 1
+          fi
+          if [ -z "$TOKEN" ]; then
+            echo "::error::DOCKERHUB_TOKEN does not contain a token that starts with dckr_pat_."
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          if ! printf '%s' "$TOKEN" | docker login --username altantuyab736 --password-stdin; then
+            echo "::error::Docker Hub refused the token. Create a new Read and Write token as altantuyab736."
+            exit 1
+          fi
 
       - name: Build and push image
         uses: docker/build-push-action@v7
