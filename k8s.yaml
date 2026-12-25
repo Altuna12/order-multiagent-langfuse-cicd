@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: altantuyab736/order-multiagent:v1
+        image: altantuyab736/order-multiagent:ce9ca8891cfa4ea2114ef843bf148413fd20976c
         imagePullPolicy: Always
 
         ports:
