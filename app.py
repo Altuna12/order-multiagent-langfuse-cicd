@@ -20,8 +20,8 @@ def index():
 def health():
     return {'status': 'ok'}  # no external connectivity claims
 
-@observe(name="api-analyze", capture_input=False)
 @app.post('/api/analyze')
+@observe(name="api-analyze", capture_input=False)
 def analyze(payload: Query):
     try:
         result = workflow.invoke({'question': payload.question})
